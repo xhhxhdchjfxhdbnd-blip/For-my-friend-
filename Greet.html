@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise 🧸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffeef2;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- The Envelope --- */
+        #envelope-container {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        #envelope-container:hover { transform: scale(1.1); }
+        .big-emoji { font-size: 100px; animation: bounce 2s infinite; }
+
+        /* --- The Card --- */
+        #card {
+            display: none;
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 { font-family: 'Fredoka One', cursive; color: #ff8fa3; }
+        p { color: #666; line-height: 1.6; }
+
+        /* --- The Walking Bear Animation --- */
+        .bear-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            position: relative;
+            font-size: 50px;
+        }
+
+        .bear {
+            position: absolute;
+            left: -150px; /* Start off-card */
+            transition: left 2s ease-out;
+        }
+
+        .walking {
+            animation: waddle 0.5s infinite;
+        }
+
+        @keyframes waddle {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- Hearts Falling --- */
+        .heart {
+            position: absolute;
+            color: #ff8fa3;
+            font-size: 20px;
+            top: -20px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="envelope-container" onclick="openMessage()">
+        <div class="big-emoji">💌</div>
+        <h2 style="color: #ff8fa3; font-family: 'Fredoka One';">You have a letter!</h2>
+    </div>
+
+    <div id="card">
+        <div class="bear-container">
+            <div id="bear" class="bear">🧸</div>
+        </div>
+        <h1 id="title"></h1>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        const titleText = "To My Favorite Human!";
+        const messageText = "I wanted to send you something special today just to remind you how amazing you are. You have a heart of gold, and you make everything better just by being you! 🌟\n\nI hope your day is filled with smiles, cozy vibes, and all the things that make you happy. You deserve the world! 💖";
+
+        function openMessage() {
+            document.getElementById('envelope-container').style.display = 'none';
+            const card = document.getElementById('card');
+            card.style.display = 'block';
+
+            // Make bear walk in
+            const bear = document.getElementById('bear');
+            bear.classList.add('walking');
+            
+            setTimeout(() => {
+                bear.style.left = '25px'; // Move to center
+            }, 100);
+
+            // Stop waddling and type text
+            setTimeout(() => {
+                bear.classList.remove('walking');
+                bear.innerHTML = "🧸💝"; // Bear holds a heart
+                typeWriter('title', titleText, 50, () => {
+                    typeWriter('msg', messageText, 30);
+                });
+                startHearts();
+            }, 2100);
+        }
+
+        function typeWriter(id, text, speed, callback) {
+            let i = 0;
+            const element = document.getElementById(id);
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = "🌸";
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
